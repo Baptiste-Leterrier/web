@@ -1,5 +1,69 @@
 # Meshtastic Web Monorepo
 
+
+This is a forked version that is only adding Docker to run the project
+
+
+## Running with Docker
+
+### Docker Compose
+
+Build and start the application:
+
+```bash
+docker compose up --build -d
+```
+
+Open [http://localhost:15444](http://localhost:15444).
+
+View logs:
+
+```bash
+docker compose logs -f web
+```
+
+Stop the application:
+
+```bash
+docker compose down
+```
+
+Rebuild after code changes:
+
+```bash
+docker compose up --build -d
+```
+
+### Docker CLI
+
+Build the image:
+
+```bash
+docker build -t meshtastic-web:local .
+```
+
+Start the container:
+
+```bash
+docker run -d \
+  --name meshtastic-web \
+  --restart unless-stopped \
+  -p 15444:8080 \
+  meshtastic-web:local
+```
+
+Stop and remove the container:
+
+```bash
+docker stop meshtastic-web
+docker rm meshtastic-web
+```
+
+
+
+
+
+
 [![CI](https://img.shields.io/github/actions/workflow/status/meshtastic/web/ci.yml?branch=main&label=Web%20CI&logo=github&color=yellow)](https://github.com/meshtastic/web/actions/workflows/ci.yml)
 [![CI](https://img.shields.io/github/actions/workflow/status/meshtastic/js/ci.yml?branch=master&label=JS%20CI&logo=github&color=yellow)](https://github.com/meshtastic/js/actions/workflows/ci.yml)
 [![CLA assistant](https://cla-assistant.io/readme/badge/meshtastic/web)](https://cla-assistant.io/meshtastic/web)
